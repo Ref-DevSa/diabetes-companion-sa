@@ -164,7 +164,7 @@ describe('S9 Daily Checklist', () => {
     const names = screen.getAllByRole('checkbox').map((c) => c.closest('li')?.querySelector('[data-part="name"]')?.textContent);
     expect(names.at(-1)).toBe('Evening walk');
     expect(screen.getByText('0 of 5 done')).toBeInTheDocument();
-    expect(screen.getByText('Item saved.')).toBeInTheDocument();
+    expect(within(screen.getByTestId('toast')).getByText('Item saved.')).toBeInTheDocument();
   });
 
   it('T-US10-3: with 6 Custom Items, "Add my own item" says "You can add up to 6 of your own items." and M5 does not open', async () => {
@@ -196,7 +196,7 @@ describe('S9 Daily Checklist', () => {
     openChecklist();
     await user.click(within(await screen.findByRole('listitem', { name: /Evening walk/ })).getByRole('button', { name: 'Delete' }));
     expect(deleteCustomItem).toHaveBeenCalledWith('custom-walk');
-    expect(await screen.findByText('Item deleted.')).toBeInTheDocument();
+    expect(within(await screen.findByTestId('toast')).getByText('Item deleted.')).toBeInTheDocument();
     expect(screen.queryByRole('checkbox', { name: 'Evening walk' })).not.toBeInTheDocument();
     expect(screen.getByText('2 of 4 done')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /undo/i })).not.toBeInTheDocument();
@@ -247,7 +247,7 @@ describe('S9 Daily Checklist', () => {
       await act(async () => {
         await vi.advanceTimersByTimeAsync(60 * 1000);
       });
-      expect(screen.getByText("It's a new day! Your checklist has been reset.")).toBeInTheDocument();
+      expect(within(screen.getByTestId('toast')).getByText("It's a new day! Your checklist has been reset.")).toBeInTheDocument();
       expect(box('Drink water')).not.toBeChecked();
       expect(screen.getByText('Wed 28 Oct 2026')).toBeInTheDocument();
     } finally {

@@ -16,13 +16,14 @@ Refilwe Segoe · Draft v0.4 · 27 Oct 2026 (last changed 03 Nov 2026)
 | Facilitator / reviewer | Mnelisi Maswanganyi |
 | Link to original app idea | App Concept Document – Diabetes Companion SA (link to be added) |
 | GitHub repository | https://github.com/Ref-DevSa/ (repository name to be added; this PRD will be saved as docs/PRD.md) |
-| Version | v0.4 |
+| Version | v0.5 |
 | Status | Draft |
 
 ## Change log
 
 | Version | Date | Section(s) changed | What changed | Regenerated? |
 |-|-|-|-|-|
+| v0.5 | 30 Nov 2026 | 9.4, 13.5 (new) | Text sizes in rem and messages spoken by screen readers (9.4); new 13.5 Inclusive access roadmap for people with low literacy, blind and low-vision people, Deaf people who use SASL, and a WhatsApp voice channel; BR2 applies the 30-day limit only to new Readings or a changed date (as the database already did) | None |
 | v0.4 | 03 Nov 2026 | 2.5, 4.4 (BR2, BR17, BR19, new BR21 to BR25), 8.2 (S1, S5, S6, M2), 8.3, 10, 11.3, 11.4, 12, 13 | Privacy, admin access, deletion, retention and consent decisions written in (BR24, BR25, 12.4); languages launch in English first and others only after human review (BR21); health content needs a recorded review before publishing (BR22); honest offline behaviour (BR23); disclaimer added to S5 and S6; review dates stored and shown; login attempts table simplified; database functions renamed (check_login_allowed, record_failed_login, clear_my_login_attempts, delete_my_account); Header hides Log in on S2 to S4; Phase numbers aligned with IMPLEMENTATION_PLAN.md | None |
 | v0.3 | 03 Nov 2026 | 4.1, 4.4 (BR2, BR9), 11, 13 | Technology confirmed as Supabase (PostgreSQL, Auth, Row-Level Security) with no MongoDB; the Safety Guide (F6) is now a Must feature; test tools added to 11.1; clock-difference and daily-limit notes added to BR2 and BR9; the delete_my_account function named in 11.3 | None |
 | v0.2 | 27 Oct 2026 | 4.1, 4.4 (BR19), 6, 7, 8, 10, 11, 12, 13 | Added Sections 6, 7, 8.2–8.4, 10, 11, 12 and 13; filled the story and screen columns in 4.1 and 8.1; BR19 now covers Safety Guide lists, tips and the built-in emergency box | None |
@@ -822,6 +823,8 @@ Contrast ratios, all measured against the background they sit on: #1C1E21 on #F0
 * Everything tappable is at least 44 × 44 px.
 * Never use colour alone: a Flag shows an icon and a word, and an error shows a red border plus a message.
 * Every icon-only button and every image has a text label for screen readers.
+* Text sizes are set in rem (the px values above at the normal setting), so text grows with the person's own text-size setting; at double size no screen scrolls sideways at 360 px (WCAG 1.4.4, 1.4.10; added 30 Nov 2026, T-A11Y-2).
+* Messages such as "Your reading is very high. Talk to your clinic today." are also spoken by screen readers (TalkBack) through one live region that is always on the page; the visible toast is unchanged (added 30 Nov 2026, T-A11Y-1).
 
 ## 10. Data model
 
@@ -1157,3 +1160,18 @@ Visitors have no access to any table that holds personal data. Standard Items ca
 | M3 | MASTER.md ready | Build instructions for the AI coding tool, made from this PRD | To be set (Q7) | The facilitator or a peer has checked it against the PRD | MASTER.md in the repository |
 | M4 | MVP built | F1 to F4 and F6 working on a live Vercel link, with F5 and F7 added after | To be set (Q7) | Every T- criterion for F1 to F4 and F6 passes on an Android phone | Vercel link to be added |
 | M5 | Tested and demoed | All T- criteria pass, the 10-person G2 test is done, and the five-minute demo is given (11.7) | To be set (Q7) | G1 and G2 are measured and the demo is given | To be added |
+
+### 13.5 Inclusive access roadmap (after v1; decided 30 Nov 2026)
+
+Diabetes Companion SA must also serve people who are often left out: people who cannot read or who left school early, blind and low-vision people (diabetes itself is a leading cause of sight loss), and Deaf people whose first language is South African Sign Language (SASL, an official language since 2023). Code alone cannot do this: each item needs real recordings or pictures, the same medical review as the text (BR22), and testing with the people it is for. Nothing below is built in v1 except where marked done.
+
+| # | For whom | What | Needs before building | Partners to approach | Status |
+|-|-|-|-|-|-|
+| IA1 | Everyone using a screen reader | Messages spoken through one always-present live region; text in rem (9.4) | n/a | n/a | Done 30 Nov 2026 (T-A11Y-1, T-A11Y-2) |
+| IA2 | People with low literacy | A "Listen" button on every Topic and on the Safety Guide, playing a recorded human voice in English, isiZulu and Setswana (not the phone's synthetic voice, which does not pronounce isiZulu or Setswana reliably) | Recorded audio of reviewed text; translator and medical review of each recording; storage and data-cost check | Community health workers, clinic staff, local radio voices | Planned: first priority |
+| IA3 | People with low literacy | Pictures next to each Safety Guide sign (for example a shaking hand, a glass of water) and icons for the five "When" values | Illustrations tested with people who read little; medical review | Health-promotion designers, Diabetes South Africa | Planned |
+| IA4 | Blind and low-vision people | Full TalkBack walk-through of every flow with blind testers; check every screen at 200 % text; consider 14 px instead of 12 px small text | Testers who use TalkBack daily | South African National Council for the Blind (SANCB) | Planned |
+| IA5 | Deaf people who use SASL | Short SASL videos for the Safety Guide and the key Topics, signed by a Deaf signer; a text-based emergency option shown next to "Call 112" | Confirm the text-based emergency options available in South Africa (do not guess a number); medical review of the signed content | DeafSA, SASL interpreters | Planned |
+| IA6 | People who never install apps | A WhatsApp channel with voice notes for the Safety Guide and reminders | Separate product decision; costs; POPIA review of WhatsApp | Possible funders (see docs/BUSINESS.md) | Idea |
+
+Each item gets its own phase in IMPLEMENTATION_PLAN.md (Phase 10 onwards) with failing tests first, as in v1.

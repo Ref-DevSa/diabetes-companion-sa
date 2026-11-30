@@ -101,7 +101,7 @@ describe('S11 Profile and settings', () => {
     await waitFor(() => expect(i18n.language).toBe('zu'));
     expect(setLanguage).toHaveBeenCalledWith('zu');
     expect(screen.getByRole('heading', { name: 'ZU-TEST My profile' })).toBeInTheDocument();
-    expect(screen.getByText('Language changed.')).toBeInTheDocument();
+    expect(within(screen.getByTestId('toast')).getByText('Language changed.')).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'isiZulu' })).toBeChecked();
   });
 
@@ -138,7 +138,7 @@ describe('S11 Profile and settings', () => {
     expect(screen.getByRole('button', { name: 'Log out' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Delete account' })).toBeInTheDocument();
     await user.click(screen.getByRole('radio', { name: 'isiZulu' }));
-    expect(await screen.findByText("You're offline. Reconnect and try again.")).toBeInTheDocument();
+    expect(within(await screen.findByTestId('toast')).getByText("You're offline. Reconnect and try again.")).toBeInTheDocument();
     expect(setLanguage).not.toHaveBeenCalled();
     expect(i18n.language).toBe('en');
   });

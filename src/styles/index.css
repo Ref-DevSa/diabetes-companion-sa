@@ -20,13 +20,13 @@
   --color-placeholder: #E4E6EB;
 
   /* Text sizes (PRD 9.1) */
-  --text-title: 24px;
+  --text-title: 1.5rem; /* 24px at the normal text size; rem grows with the person's setting (question 43) */
   --text-title--line-height: 1.25;
-  --text-heading: 20px;
+  --text-heading: 1.25rem; /* 20px */
   --text-heading--line-height: 1.3;
-  --text-body: 16px;
+  --text-body: 1rem; /* 16px */
   --text-body--line-height: 1.5;
-  --text-small: 12px;
+  --text-small: 0.75rem; /* 12px */
   --text-small--line-height: 1.4;
 
   /* Spacing: unit 4 px, so p-1 = 4, p-2 = 8, p-4 = 16, p-6 = 24, p-8 = 32 (PRD 9.1) */

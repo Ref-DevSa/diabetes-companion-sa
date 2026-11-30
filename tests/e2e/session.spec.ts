@@ -29,7 +29,7 @@ test.describe('T-EDGE-9: the account is deleted on one phone while logged in on 
     await page.getByRole('link', { name: 'My profile' }).click();
     await page.getByRole('button', { name: 'Delete account' }).click();
     await page.getByRole('button', { name: 'Yes, delete everything' }).click();
-    await expect(page.getByText('Your account and data have been deleted.')).toBeVisible();
+    await expect(page.getByTestId('toast').getByText('Your account and data have been deleted.')).toBeVisible();
   }
 
   test('T-EDGE-9: when the other phone opens the app again, it is signed out with the PRD message; no data remains', async ({ page, browser }) => {

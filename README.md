@@ -2,7 +2,7 @@
 
 A free, mobile-first web app that helps South African adults with Type 2 diabetes learn about diabetes, save glucose Readings (mmol/L) in a Diary and tick a daily care Checklist. Visitors and family members can read the Learning Centre, the Safety Guide and trusted South African Resources without an account. The app informs and records only: it gives no diagnosis, treatment or medication advice.
 
-* Requirements: [docs/PRD.md](docs/PRD.md) (v0.4)
+* Requirements: [docs/PRD.md](docs/PRD.md) (v0.5)
 * Build plan and progress: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
 * Screen designs: [docs/designs/](docs/designs/), one folder per screen or pop-up with `code.html` and `screen.png` (design reference; the PRD wins where they differ, see plan Section 7.3)
 

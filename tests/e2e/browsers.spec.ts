@@ -22,7 +22,7 @@ test('T-NFR-4: a User saves a Reading and ticks an Item', async ({ page }) => {
   await page.getByLabel('Reading (mmol/L)').fill('6.8');
   await page.getByLabel('When').selectOption({ label: 'Fasting' });
   await page.getByRole('button', { name: 'Save' }).click();
-  await expect(page.getByText(friendly)).toBeVisible();
+  await expect(page.getByTestId('toast').getByText(friendly)).toBeVisible();
   await expect(page.locator('article').first()).toContainText('6.8');
 
   await page.goto('/checklist');

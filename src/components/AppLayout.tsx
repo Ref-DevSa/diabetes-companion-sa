@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router';
 import { Header } from './Header';
+import { LiveAnnouncer } from './LiveAnnouncer';
 import { OfflineBanner } from './OfflineBanner';
 import { TabBar } from './TabBar';
 
@@ -13,6 +14,7 @@ export function AppLayout({ showTabBar }: { showTabBar: boolean }) {
       <Header />
       {showTabBar ? <TabBar /> : null}
       <OfflineBanner />
+      <LiveAnnouncer />
       <main
         className={[
           'mx-auto w-full max-w-tablet flex-1 px-margin py-4 desktop:max-w-desktop',

@@ -79,6 +79,6 @@ test.describe('T-REL-3: a real account on the live app, with the real email', ()
     await page.getByRole('link', { name: 'My profile' }).click();
     await page.getByRole('button', { name: 'Delete account' }).click();
     await page.getByRole('button', { name: 'Yes, delete everything' }).click();
-    await expect(page.getByText('Your account and data have been deleted.')).toBeVisible();
+    await expect(page.getByTestId('toast').getByText('Your account and data have been deleted.')).toBeVisible();
   });
 });

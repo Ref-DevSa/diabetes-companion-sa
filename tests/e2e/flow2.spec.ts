@@ -23,7 +23,7 @@ test('T-E2E-2: Flow 2: add, flag, edit and delete Readings', async ({ page }) =>
   await page.getByLabel('Reading (mmol/L)').fill('6.8');
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(page.getByText(friendly)).toBeVisible();
+  await expect(page.getByTestId('toast').getByText(friendly)).toBeVisible();
   await expect(page.locator('article').first()).toContainText('6.8');
 
   // 4. A Flag -> the badge and the BR6 message, no friendly message.
@@ -39,14 +39,14 @@ test('T-E2E-2: Flow 2: add, flag, edit and delete Readings', async ({ page }) =>
   await low.getByRole('button', { name: 'Edit' }).click();
   await page.getByLabel('Reading (mmol/L)').fill('5.2');
   await page.getByRole('button', { name: 'Save' }).click();
-  await expect(page.getByText('Reading updated.')).toBeVisible();
+  await expect(page.getByTestId('toast').getByText('Reading updated.')).toBeVisible();
   const edited = page.locator('article').filter({ hasText: '5.2' });
   await expect(edited.getByText('Low', { exact: true })).toHaveCount(0);
 
   // 5. Delete -> M4 -> "Delete reading" -> gone.
   await edited.getByRole('button', { name: 'Delete' }).click();
   await page.getByRole('button', { name: 'Delete reading' }).click();
-  await expect(page.getByText('Reading deleted.')).toBeVisible();
+  await expect(page.getByTestId('toast').getByText('Reading deleted.')).toBeVisible();
   await expect(page.locator('article')).toHaveCount(1);
   expect(await countReadings(user.id)).toBe(1);
 });

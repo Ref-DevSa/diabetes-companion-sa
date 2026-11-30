@@ -65,13 +65,13 @@ test('T-BR23-3: with the network cut, Save is disabled and nothing is reported s
   await expect(page.getByRole('dialog').getByText("You're offline. Reconnect and try again.")).toBeVisible();
   await expect(page.getByRole('button', { name: 'Save' })).toBeDisabled();
   await expect(page.getByLabel('Reading (mmol/L)')).toHaveValue('6.8');
-  await expect(page.getByText(friendly)).toHaveCount(0);
+  await expect(page.getByTestId('toast').getByText(friendly)).toHaveCount(0);
   expect(await countReadings(user.id)).toBe(0);
 
   await context.setOffline(false);
   await expect(page.getByRole('button', { name: 'Save' })).toBeEnabled();
   await page.getByRole('button', { name: 'Save' }).click();
-  await expect(page.getByText(friendly)).toBeVisible();
+  await expect(page.getByTestId('toast').getByText(friendly)).toBeVisible();
   expect(await countReadings(user.id)).toBe(1);
 
   // A screen that failed to load while offline loads again after reconnecting.

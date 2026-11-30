@@ -46,8 +46,16 @@ describe('T-SETUP-2: design tokens (Section 7.1)', () => {
     for (const value of Object.values(tokens.color)) {
       expect(css).toContain(value.toUpperCase());
     }
-    for (const value of ['24PX', '20PX', '16PX', '12PX', '48PX', '44PX', '56PX', '64PX', '328PX', '640PX', '1024PX', '720PX', '1200PX']) {
+    for (const value of ['16PX', '12PX', '48PX', '44PX', '56PX', '64PX', '328PX', '640PX', '1024PX', '720PX', '1200PX']) {
       expect(css).toContain(value);
+    }
+  });
+
+  it('T-SETUP-2 / T-A11Y-2: text sizes are the same values in rem, so they grow with the person\'s text-size setting (question 43)', () => {
+    const css = readFileSync('src/styles/index.css', 'utf8');
+    for (const [name, px] of Object.entries(tokens.font.size)) {
+      const rem = `${parseFloat(px) / 16}rem`;
+      expect(css).toMatch(new RegExp(`--text-${name}:\\s*${rem.replace('.', '\\.')};`));
     }
   });
 });

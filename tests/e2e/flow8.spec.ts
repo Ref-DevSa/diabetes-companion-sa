@@ -40,7 +40,7 @@ test('T-E2E-8: Flow 8: language, Privacy Notice, log out, then delete the accoun
   await page.getByRole('button', { name: 'Delete account' }).click();
   await page.getByRole('button', { name: 'Yes, delete everything' }).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByText('Your account and data have been deleted.')).toBeVisible();
+  await expect(page.getByTestId('toast').getByText('Your account and data have been deleted.')).toBeVisible();
   expect(await countReadings(user.id)).toBe(0);
   const { data } = await admin.auth.admin.getUserById(user.id);
   expect(data.user).toBeNull();
