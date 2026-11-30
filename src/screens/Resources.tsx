@@ -10,6 +10,7 @@ import { Card } from '../components/Card';
 import { EmptyState } from '../components/EmptyState';
 import { ErrorState } from '../components/ErrorState';
 import { LoadingPlaceholder, PlaceholderBlock } from '../components/LoadingPlaceholder';
+import { DemoContentNotice } from '../components/DemoContentNotice';
 import { NoticeCard } from '../components/NoticeCard';
 
 type HelpContent = { resources: Resource[]; tips: FamilyTip[] };
@@ -118,6 +119,7 @@ export function Resources() {
   return (
     <div className="flex flex-col gap-4">
       <h1 className="text-title font-bold text-text">{t('help.title')}</h1>
+      <DemoContentNotice />
       {body}
       <NoticeCard>{t('help.notice')}</NoticeCard>
     </div>

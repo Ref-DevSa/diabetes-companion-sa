@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Apple, BookOpen, Clock, Footprints, HeartHandshake, Stethoscope, Activity, type LucideIcon } from 'lucide-react';
 import type { Topic } from '../data/content';
 import { formatDay } from '../lib/dates';
+import { isDemoContent } from '../lib/demoMode';
 import { Button } from './Button';
 
 /** One icon per Topic (Lucide outline, PRD 9.1); new Topics get the book. */
@@ -29,7 +30,7 @@ export function TopicCard({ topic, open, onToggle }: TopicCardProps) {
   const { t } = useTranslation();
   const bodyId = useId();
   const Icon = icons[topic.slug] ?? BookOpen;
-  const reviewed = formatDay(topic.reviewedAt);
+  const reviewed = isDemoContent() ? '' : formatDay(topic.reviewedAt);
 
   return (
     <article className={['relative flex flex-col gap-2 rounded-card bg-card p-4 shadow-card', open ? 'border-2 border-primary' : ''].join(' ')}>

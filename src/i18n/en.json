@@ -79,7 +79,8 @@
     "accountDeleted": "Your account and data have been deleted."
   },
   "notice": {
-    "disclaimer": "This app gives general information only. It does not diagnose or replace your clinic."
+    "disclaimer": "This app gives general information only. It does not diagnose or replace your clinic.",
+    "demoContent": "Demo version: this health information has not yet been checked by a healthcare professional."
   },
   "signUp": {
     "title": "Create your free account",

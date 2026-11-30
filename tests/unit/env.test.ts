@@ -10,6 +10,7 @@ describe('T-SETUP-3: environment variables (Section 6)', () => {
       'SUPABASE_SERVICE_ROLE_KEY',
       'TEST_USER_PASSWORD',
       'E2E_BASE_URL',
+      'VITE_DEMO_CONTENT',
     ]) {
       expect(example).toMatch(new RegExp('^' + name + '=', 'm'));
     }

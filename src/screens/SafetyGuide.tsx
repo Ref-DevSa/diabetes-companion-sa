@@ -10,7 +10,9 @@ import { Card } from '../components/Card';
 import { EmergencyBox } from '../components/EmergencyBox';
 import { ErrorState } from '../components/ErrorState';
 import { LoadingPlaceholder, PlaceholderBlock } from '../components/LoadingPlaceholder';
+import { DemoContentNotice } from '../components/DemoContentNotice';
 import { NoticeCard } from '../components/NoticeCard';
+import { isDemoContent } from '../lib/demoMode';
 
 const sections: Array<{ section: SafetySection; titleKey: string }> = [
   { section: 'low', titleKey: 'safety.lowTitle' },
@@ -82,12 +84,13 @@ export function SafetyGuide() {
     );
   }
 
-  const reviewed = state.status === 'ready' ? formatDay(latestDate(state.data.map((item) => item.reviewedAt))) : '';
+  const reviewed = state.status === 'ready' && !isDemoContent() ? formatDay(latestDate(state.data.map((item) => item.reviewedAt))) : '';
 
   return (
     <div className="flex flex-col gap-4">
       <EmergencyBox />
       <NoticeCard>{t('safety.note')}</NoticeCard>
+      <DemoContentNotice />
       {lists}
       <ButtonLink to="/help">
         {t('safety.findHelp')}

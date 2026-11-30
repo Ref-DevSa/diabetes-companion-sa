@@ -9,6 +9,7 @@ import { Card } from '../components/Card';
 import { EmptyState } from '../components/EmptyState';
 import { ErrorState } from '../components/ErrorState';
 import { LoadingPlaceholder, PlaceholderBlock } from '../components/LoadingPlaceholder';
+import { DemoContentNotice } from '../components/DemoContentNotice';
 import { NoticeCard } from '../components/NoticeCard';
 import { TopicCard } from '../components/TopicCard';
 
@@ -62,6 +63,7 @@ export function LearningCentre() {
         <h1 className="text-title font-bold text-text">{t('learn.title')}</h1>
         <p className="text-body text-text-secondary">{t('learn.intro')}</p>
       </div>
+      <DemoContentNotice />
       {topics}
       <Link
         to="/help"

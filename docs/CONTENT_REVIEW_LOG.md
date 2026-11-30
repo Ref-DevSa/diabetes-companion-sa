@@ -8,3 +8,4 @@ Who reviewed what and when (PRD BR19, BR21, BR22; IMPLEMENTATION_PLAN.md launch 
 
 | Date (DD Mon YYYY) | What (content or `translation:<code>`) | Reviewer (name and role) | Outcome | Next review due |
 |-|-|-|-|-|
+| 30 Nov 2026 | Live demo content (6 Topics, 15 Safety Guide items, 5 family tips, 3 Resources) from `supabase/demo/live_demo_content.sql`; plan question 42 | None: written by the project owner from public general guidance (Diabetes SA, SEMDSA, Department of Health) | DEMO ONLY: no medical check yet; rows stamped `DEMO:`; gate L1 stays open | Replace before launch |
