@@ -40,14 +40,36 @@ async function addThroughSheet(user: ReturnType<typeof userEvent.setup>, value: 
   await user.click(screen.getByRole('button', { name: 'Save' }));
 }
 
+// The fixtures are dated 25 to 27 Oct 2026, so the clock is frozen to that day (plan 12.4: time-dependent
+// tests use a fake clock). Without it, the edit tests start failing 30 days later (BR2).
+const NOW = new Date('2026-10-27T07:41:00Z');
+
 describe('S8 Glucose Diary', () => {
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(NOW);
     listReadings.mockReset().mockResolvedValue(ok({ readings: fakeReadings, hasMore: false }));
     addReading.mockReset();
     updateReading.mockReset();
     deleteReading.mockReset();
   });
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it('T-BR2-6: a Reading older than 30 days can still be edited when its date is not changed', async () => {
+    vi.setSystemTime(new Date('2026-12-15T08:00:00Z')); // 27 Oct is now 49 days ago
+    updateReading.mockResolvedValue(ok({ ...fakeReadings[0]!, note: 'Before breakfast' }));
+    const user = userEvent.setup();
+    openDiary();
+    await screen.findByText('6.8', { selector: '[data-part="value"]' });
+    await user.click(within(card('6.8')).getByRole('button', { name: 'Edit' }));
+    await user.type(screen.getByLabelText(/Note/), 'Before breakfast');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(screen.queryByText('You can only add readings from the last 30 days.')).not.toBeInTheDocument();
+    expect(updateReading).toHaveBeenCalledWith('r1', expect.objectContaining({ note: 'Before breakfast' }));
+  });
 
   it('T-S8-4: title "My Diary", the Reading cards newest first, "Add reading"; Diary tab active', async () => {
     openDiary();

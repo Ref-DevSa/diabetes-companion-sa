@@ -41,8 +41,15 @@ export function noteCounter(note: string): string {
   return `${note.length}/${NOTE_MAX}`;
 }
 
-/** Checks BR1 to BR4. An empty object means the Reading can be saved. */
-export function validateReading(form: ReadingForm, now: number = Date.now()): ReadingErrors {
+const MINUTE_MS = 60 * 1000;
+
+/**
+ * Checks BR1 to BR4. An empty object means the Reading can be saved.
+ * `originalTakenAt` is the saved date-time when editing. As in the database trigger `readings_validate`,
+ * the 30-day limit applies only to a new Reading or when the date-time is changed, so an old Reading's
+ * note or value can still be corrected. The form holds whole minutes, so seconds are not a change.
+ */
+export function validateReading(form: ReadingForm, now: number = Date.now(), originalTakenAt?: string): ReadingErrors {
   const errors: ReadingErrors = {};
   if (parseReadingValue(form.value) === null) errors.value = 'errors.readingValue';
   if (!isReadingWhen(form.when)) errors.when = 'errors.readingWhen';
@@ -50,10 +57,15 @@ export function validateReading(form: ReadingForm, now: number = Date.now()): Re
   const takenAt = /^\d{4}-\d{2}-\d{2}$/.test(form.date) && /^\d{2}:\d{2}$/.test(form.time) ? Date.parse(sastDateTimeToIso(form.date, form.time)) : NaN;
   if (Number.isNaN(takenAt)) errors.dateTime = 'errors.readingDateTime';
   else if (takenAt > now + FUTURE_TOLERANCE_MS) errors.dateTime = 'errors.readingFuture';
-  else if (takenAt < now - MAX_AGE_MS) errors.dateTime = 'errors.readingTooOld';
+  else if (takenAt < now - MAX_AGE_MS && !sameMinute(takenAt, originalTakenAt)) errors.dateTime = 'errors.readingTooOld';
 
   if (form.note.length > NOTE_MAX) errors.note = 'errors.noteTooLong';
   return errors;
+}
+
+function sameMinute(takenAt: number, original?: string): boolean {
+  if (original === undefined) return false;
+  return Math.floor(takenAt / MINUTE_MS) === Math.floor(Date.parse(original) / MINUTE_MS);
 }
 
 /** PRD 12.1: glucose in mmol/L with a full stop and one decimal, like "6.8". */

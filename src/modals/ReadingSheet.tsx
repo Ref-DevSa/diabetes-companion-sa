@@ -56,7 +56,7 @@ export function ReadingSheet({ reading, onClose, onSaved, onGone }: ReadingSheet
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     setFailure(null);
-    const found = validateReading(form);
+    const found = validateReading(form, Date.now(), reading?.takenAt);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 

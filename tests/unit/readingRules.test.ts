@@ -58,6 +58,23 @@ describe('BR2: date and time', () => {
     expect(t('errors.readingTooOld')).toBe('You can only add readings from the last 30 days.');
   });
 
+  it('T-BR2-6: editing a Reading older than 30 days without changing its date and time is allowed (as the database trigger)', () => {
+    // Saved 1 Sep 2026 08:15:42 SAST; seconds are dropped by the form, so they must not count as a change.
+    const original = '2026-09-01T06:15:42Z';
+    const old: ReadingForm = { ...valid, date: '2026-09-01', time: '08:15', note: 'Fixed a typo' };
+    expect(validateReading(old, now, original).dateTime).toBeUndefined();
+  });
+
+  it('T-BR2-6: editing a Reading and moving it to another date more than 30 days back is still too old', () => {
+    const original = '2026-09-01T06:15:42Z';
+    expect(validateReading({ ...valid, date: '2026-09-02', time: '08:15' }, now, original).dateTime).toBe('errors.readingTooOld');
+  });
+
+  it('T-BR2-6: editing still refuses a time in the future', () => {
+    const original = '2026-10-27T05:10:00Z';
+    expect(validateReading({ ...valid, date: '2026-10-28' }, now, original).dateTime).toBe('errors.readingFuture');
+  });
+
   it('T-BR2-2: a missing date or time is not valid (wording: Section 18, question 31)', () => {
     expect(validateReading({ ...valid, date: '' }, now).dateTime).toBeTruthy();
     expect(validateReading({ ...valid, time: '' }, now).dateTime).toBeTruthy();

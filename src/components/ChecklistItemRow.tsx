@@ -36,7 +36,7 @@ export function ChecklistItemRow({ item, ticked, saving = false, actionsDisabled
         <span
           id={nameId}
           data-part="name"
-          className={['min-w-0 break-words text-body', ticked ? 'text-text-secondary line-through' : 'text-text'].join(' ')}
+          className={['min-w-0 wrap-break-word text-body', ticked ? 'text-text-secondary line-through' : 'text-text'].join(' ')}
         >
           {name}
         </span>
