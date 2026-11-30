@@ -2,11 +2,53 @@
 
 A free, mobile-first web app that helps South African adults with Type 2 diabetes learn about diabetes, save glucose Readings (mmol/L) in a Diary and tick a daily care Checklist. Visitors and family members can read the Learning Centre, the Safety Guide and trusted South African Resources without an account. The app informs and records only: it gives no diagnosis, treatment or medication advice.
 
+## Try it now
+
+**Live app:** https://diabetes-companion-sa.vercel.app (built for phones; works on any screen)
+
+| Who | How |
+|-|-|
+| Visitor (no account) | Open the link: Learn, Safety Guide ("Warning signs") and Help work without logging in |
+| Demo User | **Email** `mawazaahao+demo@gmail.com` · **Password** `Demo-2026!` (demo-only account: a week of sample Readings with one "Low" and one "Very high", and today's Checklist) |
+| Your own account | Tap "Create free account"; you get a real confirmation email |
+
+Please don't delete the demo account (Profile → Delete account works and is permanent), so the next person can use it. If it is gone, create your own account instead.
+
+**Health content on the live app is demo content.** No healthcare professional has reviewed it yet (launch gate L1), so the Learn, Safety and Help screens say "Demo version: this health information has not yet been checked by a healthcare professional." and show no review date. See [plan Section 18, question 42](IMPLEMENTATION_PLAN.md) and [supabase/demo/live_demo_content.sql](supabase/demo/live_demo_content.sql).
+
+## What it does
+
+| Feature | Who | What |
+|-|-|-|
+| Account and sign-in (F1) | Everyone | Sign up with email confirmation, log in, reset password, choose a language, delete the account and all data |
+| Glucose Diary (F2) | Users | Save, edit and delete Readings in mmol/L; "Low" and "Very high" Flags with what to do |
+| Daily Checklist (F3) | Users | Four standard care Items plus up to six of your own; resets at midnight SAST |
+| Learning Centre (F4) | Everyone | Short Topics in plain words |
+| Dashboard (F5) | Users | Last 7 Readings and today's Checklist progress |
+| Safety Guide (F6) | Everyone | Emergency numbers first (works offline), then the signs of low, high and urgent blood sugar |
+| Resources and Family Support (F7) | Everyone | Trusted South African organisations and tips for family members |
+
+**Permissions:** every rule is enforced in the database with Row-Level Security, not only in the app. A User sees and changes only their own Readings, Checklist and account; a Visitor sees only published content; nobody can read who reviewed the content. 233 database tests check each rule with an allowed and a refused case.
+
+## What is not finished (honest status)
+
+* **Launch gates** ([docs/LAUNCH_GATES.md](docs/LAUNCH_GATES.md)): medical review of the content (L1), isiZulu and Setswana translation review (L2, so only English is switched on), legal review under POPIA (L4), facilitator sign-off on the Frankfurt data region (L9) and a few owner items. The release test T-REL-1 fails on purpose until each one is really done.
+* **Inclusive access** (audio for people who read little, pictures, South African Sign Language video, a WhatsApp channel): planned in [PRD 13.5](docs/PRD.md); two first fixes are done (screen readers hear every message; text grows with the phone's text size).
+* **Hosting:** Supabase Free plan, which pauses after 7 days without use and keeps no backups. If the live app cannot log in, the project needs "Resume" in the Supabase dashboard.
+
+## Business and impact
+
+Who it helps, how it is paid for without selling data or showing adverts, and the inclusion plan: [docs/BUSINESS.md](docs/BUSINESS.md).
+
+## Plan, requirements and designs
+
 * Requirements: [docs/PRD.md](docs/PRD.md) (v0.5)
-* Build plan and progress: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
+* Build plan and progress: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) (Section 13: the nine phases; Section 17: progress log; Section 18: every decision)
 * Screen designs: [docs/designs/](docs/designs/), one folder per screen or pop-up with `code.html` and `screen.png` (design reference; the PRD wins where they differ, see plan Section 7.3)
 
-**Stack:** React 19, TypeScript 5, Vite 7, React Router 7, Tailwind CSS 4, react-i18next, Supabase (PostgreSQL, Auth, Row-Level Security). Tests: Vitest, React Testing Library, pgTAP, Playwright with axe-core.
+**Stack:** React 19, TypeScript 5, Vite 7, React Router 7, Tailwind CSS 4, react-i18next, Supabase (PostgreSQL, Auth, Row-Level Security), hosted on Vercel and Supabase (Frankfurt) with email through Brevo. Tests: Vitest, React Testing Library, pgTAP, Playwright with axe-core.
+
+**On Windows:** open the folder in VS Code with a capital drive letter (`C:\...`, not `c:\...`). With a lowercase letter Vitest loads twice and every test fails with `Cannot read properties of undefined (reading 'config')`.
 
 ## Set up (first time)
 
