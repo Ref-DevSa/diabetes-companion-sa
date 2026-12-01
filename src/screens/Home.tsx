@@ -63,6 +63,8 @@ export function Home() {
         {signedIn ? <p className="text-body font-semibold text-primary-dark">{t('home.welcomeBack')}</p> : null}
         <h1 className="text-title font-bold text-text">{t('home.heroTitle')}</h1>
         <p className="text-body text-text">{t('home.heroText')}</p>
+        {/* Who the app is for (question 44): Type 1 and pregnancy follow different medical rules. */}
+        <p className="text-small text-text">{t('notice.audience')}</p>
         <div className="flex flex-col gap-2 pt-1">
           {signedIn ? (
             <ButtonLink to="/diary">

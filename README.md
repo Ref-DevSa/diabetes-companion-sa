@@ -42,7 +42,7 @@ Who it helps, how it is paid for without selling data or showing adverts, and th
 
 ## Plan, requirements and designs
 
-* Requirements: [docs/PRD.md](docs/PRD.md) (v0.5)
+* Requirements: [docs/PRD.md](docs/PRD.md) (v0.6)
 * Build plan and progress: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) (Section 13: the nine phases; Section 17: progress log; Section 18: every decision)
 * Screen designs: [docs/designs/](docs/designs/), one folder per screen or pop-up with `code.html` and `screen.png` (design reference; the PRD wins where they differ, see plan Section 7.3)
 

@@ -16,13 +16,14 @@ Refilwe Segoe · Draft v0.4 · 27 Oct 2026 (last changed 03 Nov 2026)
 | Facilitator / reviewer | Mnelisi Maswanganyi |
 | Link to original app idea | App Concept Document – Diabetes Companion SA (link to be added) |
 | GitHub repository | https://github.com/Ref-DevSa/ (repository name to be added; this PRD will be saved as docs/PRD.md) |
-| Version | v0.5 |
+| Version | v0.6 |
 | Status | Draft |
 
 ## Change log
 
 | Version | Date | Section(s) changed | What changed | Regenerated? |
 |-|-|-|-|-|
+| v0.6 | 01 Dec 2026 | 1.2, 3.2, 13.6 (new) | Pitch names Type 2; non-goals 6 (Type 1) and 7 (pregnancy); Home and Sign up say who the app is for; roadmap 13.6 for Type 1 support | None |
 | v0.5 | 30 Nov 2026 | 9.4, 13.5 (new) | Text sizes in rem and messages spoken by screen readers (9.4); new 13.5 Inclusive access roadmap for people with low literacy, blind and low-vision people, Deaf people who use SASL, and a WhatsApp voice channel; BR2 applies the 30-day limit only to new Readings or a changed date (as the database already did) | None |
 | v0.4 | 03 Nov 2026 | 2.5, 4.4 (BR2, BR17, BR19, new BR21 to BR25), 8.2 (S1, S5, S6, M2), 8.3, 10, 11.3, 11.4, 12, 13 | Privacy, admin access, deletion, retention and consent decisions written in (BR24, BR25, 12.4); languages launch in English first and others only after human review (BR21); health content needs a recorded review before publishing (BR22); honest offline behaviour (BR23); disclaimer added to S5 and S6; review dates stored and shown; login attempts table simplified; database functions renamed (check_login_allowed, record_failed_login, clear_my_login_attempts, delete_my_account); Header hides Log in on S2 to S4; Phase numbers aligned with IMPLEMENTATION_PLAN.md | None |
 | v0.3 | 03 Nov 2026 | 4.1, 4.4 (BR2, BR9), 11, 13 | Technology confirmed as Supabase (PostgreSQL, Auth, Row-Level Security) with no MongoDB; the Safety Guide (F6) is now a Must feature; test tools added to 11.1; clock-difference and daily-limit notes added to BR2 and BR9; the delete_my_account function named in 11.3 | None |
@@ -33,7 +34,7 @@ Refilwe Segoe · Draft v0.4 · 27 Oct 2026 (last changed 03 Nov 2026)
 
 **1.1 Product name:** Diabetes Companion SA
 
-**1.2 One-line pitch:** Diabetes Companion SA helps South African adults with diabetes to learn and track daily care so that they feel confident.
+**1.2 One-line pitch:** Diabetes Companion SA helps South African adults with Type 2 diabetes to learn and track daily care so that they feel confident.
 
 **1.3 Problem statement:** About 2.3 million South African adults aged 20 to 79 live with diabetes, and about 70% of cases are undiagnosed (IDF Diabetes Atlas, 11th edition, 2025). People who know they have diabetes must keep track of glucose readings, daily habits and clinic advice, but reliable information is spread across many websites, many popular tracking apps are built for other countries, and many people rely on memory or paper notes. Family members who want to help have no simple local source to learn from. This makes it harder to prepare for clinic visits and to recognise when a reading or symptom needs urgent attention.
 
@@ -107,6 +108,8 @@ Every "Cannot do" is enforced by the database (Row-Level Security rules, Section
 | 3 | No under-18 users | POPIA requires a parent's or guardian's consent for children's personal information |
 | 4 | No caregiver accounts or shared diaries | They need extra roles and permissions that are too large for the MVP |
 | 5 | No connection to glucose meters or doctors | Device and clinic integrations cost too much time, money and privacy risk for v1 |
+| 6 | Not designed for Type 1 diabetes | Type 1 needs insulin every day and has risks (ketones, more frequent lows) that need their own reviewed content and Flag limits; Home and Sign up say so (decided 01 Dec 2026, plan question 44; roadmap 13.6) |
+| 7 | Not designed for diabetes in pregnancy | Pregnancy uses different, stricter glucose targets, so the BR5 Flags could falsely reassure; Home and Sign up say so (decided 01 Dec 2026, plan question 44) |
 
 ## 4. Features, business rules and notifications
 
@@ -1175,3 +1178,10 @@ Diabetes Companion SA must also serve people who are often left out: people who 
 | IA6 | People who never install apps | A WhatsApp channel with voice notes for the Safety Guide and reminders | Separate product decision; costs; POPIA review of WhatsApp | Possible funders (see docs/BUSINESS.md) | Idea |
 
 Each item gets its own phase in IMPLEMENTATION_PLAN.md (Phase 10 onwards) with failing tests first, as in v1.
+
+### 13.6 Other future scope (decided 01 Dec 2026)
+
+| # | What | Why later | Needs before building |
+|-|-|-|-|
+| FS1 | Type 1 diabetes support: its own Topics (insulin, ketones, lows), Safety Guide items and Flag limits, chosen with a "Which type of diabetes do you have?" question at sign-up | Different medical rules; a wrong Flag or missing ketone warning could cause harm | A Type 1 clinician to set and review the content and limits; a possible partnership with Type 1 clinics (docs/BUSINESS.md) |
+| FS2 | Diabetes in pregnancy | Stricter targets and closer clinic care | An obstetric or diabetes clinician; likely a clinic-led version |

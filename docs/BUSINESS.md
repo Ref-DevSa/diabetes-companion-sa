@@ -78,6 +78,7 @@ This is the right thing to do, and it is also what funders (R4) and schemes with
 2. **Pilot (3 months):** one clinic or community-health-worker team, about 50 to 100 patients. Measure: how many still use it after 4 weeks, readings saved per week, what nurses say, and the time test from the PRD (goal G2).
 3. **First partner:** use the pilot results to sign one funder or scheme (R4 or R1).
 4. **Scale:** more languages, inclusive access, then employers and pharmacy groups (R2, R3).
+5. **New groups:** versions for Type 1 diabetes and diabetes in pregnancy, each with its own medically reviewed content and limits, built with specialist clinics as partners (PRD 13.6). v1 is for adults with Type 2, about 9 in 10 adults with diabetes, and says so on Home and Sign up.
 
 ## 9. Risks and how we handle them
 

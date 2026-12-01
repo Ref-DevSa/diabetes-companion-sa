@@ -72,6 +72,8 @@ export function SignUp() {
     <>
       <Card className="flex flex-col gap-4">
         <h1 className="text-title font-bold text-text">{t('signUp.title')}</h1>
+        {/* Who the app is for (question 44), read before an account is made. */}
+        <p className="text-small text-text">{t('notice.audience')}</p>
         <FormStatus online={online} failure={serverError} onRetry={() => formRef.current?.requestSubmit()} />
         <form ref={formRef} noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
           <TextField

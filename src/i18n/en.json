@@ -80,7 +80,8 @@
   },
   "notice": {
     "disclaimer": "This app gives general information only. It does not diagnose or replace your clinic.",
-    "demoContent": "Demo version: this health information has not yet been checked by a healthcare professional."
+    "demoContent": "Demo version: this health information has not yet been checked by a healthcare professional.",
+    "audience": "Made for adults with Type 2 diabetes. Do you have Type 1 diabetes, or diabetes in pregnancy? Then some of this may not be right for you. Follow your clinic's advice."
   },
   "signUp": {
     "title": "Create your free account",
