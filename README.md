@@ -6,6 +6,11 @@ A free, mobile-first web app that helps South African adults with Type 2 diabete
 
 **Live app:** https://diabetes-companion-sa.vercel.app (built for phones; works on any screen)
 
+**Video walkthrough (Loom), watch in this order:**
+
+1. Part 1: https://www.loom.com/share/13b61334361b420eba6f4eb2ba1489de
+2. Part 2 (continues from Part 1): https://www.loom.com/share/2243a9c205a745bbb577d6baa56a4ef6
+
 | Who | How |
 |-|-|
 | Visitor (no account) | Open the link: Learn, Safety Guide ("Warning signs") and Help work without logging in |
